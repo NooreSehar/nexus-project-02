@@ -11,6 +11,10 @@ import { CollaborationRequest } from '../../types';
 import { getRequestsForEntrepreneur } from '../../data/collaborationRequests';
 import { investors } from '../../data/users';
 import MeetingCalendar from '../../components/MeetingCalender';
+import VideoCall from '../../components/VideoCall';
+import DocumentChamber from '../../components/DocumentChamber';
+import PaymentSection from '../../components/PaymentSection';
+import Security from '../../components/Security';
 
 export const EntrepreneurDashboard: React.FC = () => {
   const { user } = useAuth();
@@ -39,6 +43,7 @@ export const EntrepreneurDashboard: React.FC = () => {
 
   return (
     <div className="space-y-6 animate-fade-in">
+      {/* Header */}
       <div className="flex justify-between items-center">
         <div>
           <h1 className="text-2xl font-bold text-gray-900">Welcome, {user.name}</h1>
@@ -125,6 +130,27 @@ export const EntrepreneurDashboard: React.FC = () => {
         </Card>
       </div>
 
+      {/* Video Call Section */}
+      <div className="mt-6">
+        <VideoCall />
+      </div>
+
+      {/* Document Chamber Section */}
+      <div className="mt-6">
+        <DocumentChamber />
+      </div>
+
+      {/* Payment Section */}
+      <div className="mt-6">
+        <PaymentSection />
+      </div>
+
+      {/* Security Section */}
+      <div className="mt-6">
+        <Security />
+      </div>
+
+      {/* Collaboration requests + Recommended investors */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Collaboration requests */}
         <div className="lg:col-span-2 space-y-4">

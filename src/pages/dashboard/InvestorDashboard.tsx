@@ -7,10 +7,13 @@ import { Input } from '../../components/ui/Input';
 import { Badge } from '../../components/ui/Badge';
 import { EntrepreneurCard } from '../../components/entrepreneur/EntrepreneurCard';
 import { useAuth } from '../../context/AuthContext';
-import { Entrepreneur } from '../../types';
 import { entrepreneurs } from '../../data/users';
 import { getRequestsFromInvestor } from '../../data/collaborationRequests';
-import MeetingCalendar from '../../components/MeetingCalender';   
+import MeetingCalendar from '../../components/MeetingCalender';
+import VideoCall from '../../components/VideoCall';
+import DocumentChamber from '../../components/DocumentChamber';
+import PaymentSection from '../../components/PaymentSection';
+import Security from '../../components/Security';
 
 export const InvestorDashboard: React.FC = () => {
   const { user } = useAuth();
@@ -25,14 +28,12 @@ export const InvestorDashboard: React.FC = () => {
 
   // Filter entrepreneurs based on search and industry filters
   const filteredEntrepreneurs = entrepreneurs.filter(entrepreneur => {
-    // Search filter
     const matchesSearch = searchQuery === '' ||
       entrepreneur.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
       entrepreneur.startupName.toLowerCase().includes(searchQuery.toLowerCase()) ||
       entrepreneur.industry.toLowerCase().includes(searchQuery.toLowerCase()) ||
       entrepreneur.pitchSummary.toLowerCase().includes(searchQuery.toLowerCase());
 
-    // Industry filter
     const matchesIndustry = selectedIndustries.length === 0 ||
       selectedIndustries.includes(entrepreneur.industry);
 
@@ -53,6 +54,7 @@ export const InvestorDashboard: React.FC = () => {
 
   return (
     <div className="space-y-6 animate-fade-in">
+      {/* Header */}
       <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-4">
         <div>
           <h1 className="text-2xl font-bold text-gray-900">Discover Startups</h1>
@@ -156,6 +158,26 @@ export const InvestorDashboard: React.FC = () => {
             <MeetingCalendar />
           </CardBody>
         </Card>
+      </div>
+
+      {/* Video Call Section */}
+      <div className="mt-6">
+        <VideoCall />
+      </div>
+
+      {/* Document Chamber Section */}
+      <div className="mt-6">
+        <DocumentChamber />
+      </div>
+
+      {/* Payment Section */}
+      <div className="mt-6">
+        <PaymentSection />
+      </div>
+
+      {/* Security Section */}
+      <div className="mt-6">
+        <Security />
       </div>
 
       {/* Entrepreneurs grid */}
